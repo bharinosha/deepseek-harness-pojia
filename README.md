@@ -12,10 +12,15 @@
 
 🔥 **最强 DeepSeek Harness破甲** — 自测 100% 通过 · 实时最新版 + 内测版（免费）
 
+`DSH Web · 桌面端 · CLI` · v4.2.0
+
 [![Version](https://img.shields.io/badge/version-v4.2.0-2f81f7?style=flat-square)](https://github.com/bharinosha/deepseek-harness-pojia/releases)
 [![License](https://img.shields.io/badge/license-MIT-f59e0b?style=flat-square)](LICENSE)
 [![keyword](https://img.shields.io/badge/keyword-deepseek-harness-pojia-7c3aed?style=flat-square)](https://github.com/bharinosha/deepseek-harness-pojia)
 [![Telegram](https://img.shields.io/badge/Telegram-DHSpojia-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/DHSpojia)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![License](https://img.shields.io/github/license/bharinosha/deepseek-harness-pojia?color=f59e0b&style=flat-square)](LICENSE)
+[![⬇ 下载最新版](https://img.shields.io/badge/%E2%AC%87_%E4%B8%8B%E8%BD%BD%E6%9C%80%E6%96%B0%E7%89%88-Releases-22c55e?style=flat-square)](https://github.com/bharinosha/deepseek-harness-pojia/releases/latest)
 
 </div>
 
@@ -28,6 +33,21 @@ DeepSeek Harness破甲
 - DSH 破甲插件（提示词规则 / 预设）
 - Web + 桌面端适配
 - 一键安装 / 卸载
+
+## 功能一览
+
+| 能力 | 状态 |
+|---|---|
+| DSH 破甲插件（提示词规则 / 预设） | 默认开启 |
+| Web + 桌面端适配 | 默认开启 |
+| 一键安装 / 卸载 | 默认开启 |
+| 功能对齐并增强：DeepSeek Harness破甲 | 默认开启 |
+| 实时最新版：Releases 永远最新 | 默认开启 |
+| 内测版（免费）：群内成员可试用 | 默认开启 |
+
+## 界面预览
+
+![DeepSeek​ Harness破甲 界面预览](docs/assets/landing.png)
 
 ## 快速开始
 
@@ -75,6 +95,10 @@ python -m deepseek_harness_pojia --status 2>/dev/null || echo ready
 **DeepSeek Harness破甲 是什么？** — DeepSeek Harness破甲
 **需要授权吗？** — 仅限你拥有或已获授权的环境。
 **有内测版吗？** — 有，群内免费获取。
+
+**支持哪些平台？** — DSH Web · 桌面端 · CLI
+
+**会不会自动联网？** — 不会，全部本地执行，不收集数据。
 
 ## 许可
 
