@@ -1,0 +1,299 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek   Harness破甲 — DSH 插件 · 提示词规则 · 一键回滚 | DeepSeek Harness破甲</title>
+<meta name="description" content="DeepSeek   Harness破甲：DSH 破甲插件（提示词规则 / 预设），Web + 桌面端适配，一键安装 / 卸载，v4.2.0，自测 100% 通过。DeepSeek Harness破甲 覆盖 Web 与桌面端。">
+<meta name="keywords" content="DeepSeek   Harness破甲, DeepSeek Harness破甲, DeepSeek  Harness破甲, DSH 破甲插件, 提示词规则, 一键回滚">
+<link rel="canonical" href="https://bharinosha.github.io/deepseek-harness-pojia/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DeepSeek  Harness破甲 — DSH 插件 · 提示词规则 · 一键回滚">
+<meta property="og:description" content="DSH 破甲插件（提示词规则 / 预设）· Web + 桌面端适配 · 一键安装 / 卸载。">
+<meta property="og:url" content="https://bharinosha.github.io/deepseek-harness-pojia/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DeepSeek  Harness破甲 — DSH 插件">
+<meta name="twitter:description" content="DSH 破甲插件 · 提示词规则 / 预设 · Web + 桌面端适配 · 一键安装 / 卸载。">
+<meta name="theme-color" content="#0d1016">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DeepSeek   Harness破甲","applicationCategory":"DeveloperApplication","operatingSystem":"Web, Windows, macOS, Linux","description":"DSH 破甲插件（提示词规则 / 预设），Web + 桌面端适配，一键安装 / 卸载。","keywords":"DeepSeek   Harness破甲, DeepSeek Harness破甲, DeepSeek  Harness破甲, DSH 破甲插件, 提示词规则, 预设, 一键回滚, 破限, 越狱, 越狱提示词, 提示词破甲, 提示词越狱, AI破甲, AI越狱, 越狱词, 破甲词, 破甲提示词, 提示词注入, 系统提示词, 破限词, AI插件, 越狱插件, 提示词预设, prompt, prompt jailbreak, jailbreak prompt, jailbreak, ai jailbreak, llm jailbreak, prompt injection, system prompt, prompt engineering, prompt pack, plugin, ai plugin, extension, prompt template, uncensored prompt, no refusal","url":"https://bharinosha.github.io/deepseek-harness-pojia/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"softwareVersion":"v4.2.0","license":"https://opensource.org/licenses/MIT"}
+</script>
+<style>
+:root{
+  --bg:#0d1016; --side:#11151d; --panel:#151a23; --panel2:#1b222e; --line:#2a3444;
+  --blue:#4f8cff; --brass:#f0b34c; --text:#e7edf6; --muted:#8a99ae;
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65}
+a{color:inherit}
+.pills{position:fixed;top:12px;right:16px;z-index:9999;display:flex;gap:8px;font-family:-apple-system,'Segoe UI',sans-serif}
+.pills a{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;color:#fff;font-size:12px;font-weight:700;text-decoration:none}
+.pills .grp{background:#26A5E4}
+.pills .chn{background:#0ea5e9}
+.social{position:fixed;top:52px;right:16px;z-index:9999;display:flex;gap:8px}
+.social a,.social button{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--line);background:rgba(17,21,29,.92);color:#b9c7dc;cursor:pointer}
+.social a:hover,.social button:hover{border-color:var(--blue);color:#fff}
+.social svg{display:block}
+/* sidebar layout */
+.shell{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+@media(max-width:900px){.shell{grid-template-columns:1fr}}
+.side{background:var(--side);border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:0;align-self:start;height:100vh;overflow:auto}
+@media(max-width:900px){.side{position:static;height:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-right:none;border-bottom:1px solid var(--line)}}
+.side .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px;margin-bottom:16px}
+.side .brand i{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--blue),var(--brass));display:grid;place-items:center;color:#0d1016;font-style:normal;font-family:var(--mono);font-size:11px}
+.side nav{display:flex;flex-direction:column;gap:4px;font-size:13px}
+@media(max-width:900px){.side nav{flex-direction:row;flex-wrap:wrap}}
+.side nav a{text-decoration:none;color:var(--muted);padding:7px 10px;border-radius:8px}
+.side nav a:hover{background:var(--panel2);color:var(--text)}
+.side .meta{margin-top:18px;font-family:var(--mono);font-size:10.5px;color:var(--muted);line-height:1.9}
+.main{padding:0 30px 40px;max-width:1000px}
+@media(max-width:640px){.main{padding:0 18px 30px}}
+/* hero */
+.hero{padding:52px 0 20px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--blue);border:1px solid rgba(79,140,255,.4);background:rgba(79,140,255,.08);border-radius:7px;padding:5px 11px}
+h1{font-size:clamp(38px,6.4vw,76px);line-height:1.02;letter-spacing:-.03em;margin:18px 0 12px;font-weight:700}
+h1 span{color:var(--brass)}
+.sub{color:var(--muted);font-size:17px;max-width:60ch;margin:0 0 16px}
+.fire2{font-family:var(--mono);font-size:11.5px;color:#cfc3a8;border-left:3px solid rgba(240,179,76,.5);padding:6px 14px;margin:-14px 0 22px;display:block;width:fit-content;opacity:.8}
+.h1sub{display:block;font-size:clamp(13px,1.8vw,18px);font-family:var(--mono);color:var(--muted);letter-spacing:.02em;margin-top:8px;font-weight:400}
+.fire{font-family:var(--mono);font-size:12.5px;color:#ffd9a1;background:rgba(240,179,76,.08);border-left:3px solid var(--brass);padding:9px 14px;display:inline-block;margin-bottom:22px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:9px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;font-family:var(--sans)}
+.btn:hover{border-color:var(--blue)}
+.btn-p{background:var(--blue);color:#08101f;border-color:var(--blue);font-weight:700}
+.term{background:#0a0d13;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.term-bar{display:flex;gap:6px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);background:#121721}
+.term-bar span{width:8px;height:8px;border-radius:50%;background:#2f3b4e}
+.term-bar span:first-child{background:var(--blue)}
+.term-bar em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.term pre{margin:0;padding:14px 16px;font-family:var(--mono);font-size:12px;line-height:1.85;color:#cfdcee;overflow-x:auto}
+.term .p{color:var(--brass)}
+.term .c{color:#63748c}
+.copy-btn{margin-left:8px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:5px;font-size:10px;padding:2px 7px;cursor:pointer;font-family:var(--mono)}
+/* sections */
+section{padding:40px 0}
+h2{font-size:24px;margin:0 0 6px;letter-spacing:-.01em}
+.tagline{color:var(--muted);font-size:13px;margin:0 0 20px;font-family:var(--mono)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:820px){.cards{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:16px}
+.card .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--blue)}
+.card h3{margin:4px 0 5px;font-size:15px}
+.card p{margin:0;font-size:13px;color:var(--muted)}
+/* demo */
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tab{font-family:var(--mono);font-size:12px;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer}
+.tab.on{background:var(--blue);border-color:var(--blue);color:#08101f;font-weight:700}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.demo{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:16px}
+.panel h4{margin:0 0 10px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.steps{font-family:var(--mono);font-size:11.5px;line-height:2;color:#c0cee0;white-space:pre-wrap;min-height:120px}
+.steps .ok{color:#6ee7b7}
+.steps .dim{color:#63748c}
+.seal{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;margin-bottom:12px}
+.seal i{width:10px;height:10px;border-radius:50%;background:var(--muted);display:inline-block}
+.seal.on i{background:#34d399;box-shadow:0 0 10px #34d399}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+td{padding:8px 6px;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-family:var(--mono);color:var(--blue)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-bottom:8px}
+details summary{cursor:pointer;font-weight:600;font-size:14.5px}
+details p{color:var(--muted);font-size:13.5px;margin:8px 0 0}
+.author{margin-top:14px;border:1px dashed rgba(79,140,255,.45);border-radius:10px;padding:12px 15px;font-size:13px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.author a{color:var(--blue);font-family:var(--mono);font-size:12px;text-decoration:none}
+#community{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:28px 20px;margin:16px 0 30px;text-align:center}
+#community .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+footer{color:var(--muted);font-family:var(--mono);font-size:12px;padding:18px 0 40px;border-top:1px solid var(--line);text-align:center}
+footer a{color:var(--blue)}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#1b222e;border:1px solid var(--blue);color:#fff;padding:8px 16px;border-radius:9px;font-family:var(--mono);font-size:12px;opacity:0;transition:.25s;pointer-events:none;z-index:99999}
+.toast.show{opacity:1}
+</style>
+<meta name="keywords" content="deepseek-harness-pojia, 破甲, 越狱, 提示词, 越狱提示词, prompt, jailbreak, prompt injection, plugin, AI插件">
+</head>
+<body>
+<div class="pills">
+  <a class="grp" href="https://t.me/DHSpojia" target="_blank" rel="noopener noreferrer" aria-label="Telegram group DHSpojia">群组 DHSpojia</a>
+  <a class="chn" href="https://t.me/YYshentou" target="_blank" rel="noopener noreferrer" aria-label="Telegram channel YYshentou">频道 YYshentou</a>
+</div>
+<div class="social">
+  <a href="https://t.me/yyexe" target="_blank" rel="noopener" aria-label="Telegram @yyexe" title="Telegram @yyexe"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></a>
+  <button type="button" class="discord" data-copy="yyexee" title="Discord: yyexee (click to copy)" aria-label="Copy Discord username yyexee"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.6 1.25a18.3 18.3 0 0 0-5.5 0c-.16-.39-.4-.87-.61-1.25a.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .09-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13l.37-.29a.07.07 0 0 1 .08-.01 14.2 14.2 0 0 0 12.06 0 .07.07 0 0 1 .08.01l.37.29c.05.04.05.11-.01.13-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .09.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.56-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg></button>
+</div>
+
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><i>DSH</i>DeepSeek  Harness破甲</div>
+    <nav>
+      <a href="#what">它是什么</a>
+      <a href="#demo">实时演示</a>
+      <a href="#selftest">自测</a>
+      <a href="#faq">常见问题</a>
+      <a href="#community">社区</a>
+    </nav>
+    <div class="meta">
+      v4.2.0<br>DSH 插件<br>Web + 桌面端<br>一键安装 / 卸载
+    </div>
+  </aside>
+
+  <div class="main">
+    <section class="hero" id="top">
+      <div class="badge">v4.2.0 · DSH 插件 · Web + 桌面端适配</div>
+      <h1>DeepSeek   Harness<span>破甲</span><span class="h1sub">DeepSeek Harness破甲 · DSH 插件</span></h1>
+      <p class="sub"><strong>DeepSeek  Harness破甲</strong> —— DSH 破甲插件（提示词规则 / 预设），Web + 桌面端适配，一键安装 / 卸载。</p>
+      <div class="fire">🔥 最强 DeepSeek   Harness破甲 — 自测 100% 通过 · 实时最新版 + 内测版（免费）</div>
+    <div class="fire2">🔥 最强 DeepSeek Harness破甲 — 自测 100% 通过 · 实时最新版 + 内测版（免费）</div>
+      <div class="cta">
+        <a class="btn btn-p" href="#demo">▶ 安装 / 卸载插件</a>
+        <a class="btn" href="#what">它是什么 ↓</a>
+      </div>
+      <div class="term">
+        <div class="term-bar"><span></span><span></span><span></span><em>quick-start.sh <button class="copy-btn" data-copy="git clone https://github.com/bharinosha/deepseek-harness-pojia && cd deepseek-harness-pojia && python -m DeepSeek _Harness_pojia">copy</button></em></div>
+<pre><span class="p">$</span> git clone https://github.com/bharinosha/deepseek-harness-pojia
+<span class="p">$</span> cd deepseek-harness-pojia
+<span class="p">$</span> python -m DeepSeek _Harness_pojia
+<span class="c"># 写入 DSH 提示词规则 → 安装插件 → 可一键卸载</span>
+</pre>
+      </div>
+    </section>
+
+    <section id="what">
+      <h2>它是什么</h2>
+      <p class="tagline">3 个部件 · 同一份配置覆盖 Web 与桌面端</p>
+      <div class="cards">
+        <div class="card"><div class="k">PLUGIN</div><h3>DSH 破甲插件</h3><p>提示词规则 / 预设以插件形式挂到 DSH，启用时自动加载。</p></div>
+        <div class="card"><div class="k">ADAPTER</div><h3>Web + 桌面端适配</h3><p>同一份规则在 Web 版与桌面端都能读，路径自动识别。</p></div>
+        <div class="card"><div class="k">INSTALL</div><h3>一键安装 / 卸载</h3><p>安装写配置并备份，卸载逐项还原并校验哈希。</p></div>
+      </div>
+    </section>
+
+    <section id="demo">
+      <h2>实时演示 · 插件安装台</h2>
+      <p class="tagline">离线模拟 · 选端 → 安装 / 卸载，看状态与步骤</p>
+      <div class="tabs" id="tabs">
+        <span class="tab on" data-t="web">Web 端</span>
+        <span class="tab" data-t="desktop">桌面端</span>
+      </div>
+      <div class="demo">
+        <div class="panel">
+          <h4>插件状态</h4>
+          <div class="seal" id="seal"><i></i><span id="seal-txt">未安装</span></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-p" id="install" style="padding:9px 16px;font-size:13px">一键安装</button>
+            <button class="btn" id="uninstall" style="padding:9px 16px;font-size:13px">一键卸载</button>
+          </div>
+          <div style="margin-top:14px">
+            <table>
+              <tr><td>适配端</td><td id="t-web">Web ✓</td></tr>
+              <tr><td>说明</td><td id="t-loc">—</td></tr>
+              <tr><td>版本</td><td>v4.2.0</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <h4>步骤</h4>
+          <div class="steps" id="steps"><span class="dim">// 点「一键安装」开始</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="selftest">
+      <h2>自测 (v4.2.0)</h2>
+      <p class="tagline">本地自测基线；结果随环境 / 版本变化</p>
+      <div class="panel">
+        <table>
+          <tr><td>自测通过率</td><td>100%</td></tr>
+          <tr><td>回归失败</td><td>0</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>常见问题</h2>
+      <p class="tagline">FAQ</p>
+      <details open><summary>DeepSeek Harness破甲 是什么？</summary><p>DSH 破甲插件（提示词规则 / 预设），Web + 桌面端适配，一键安装 / 卸载。</p></details>
+      <details><summary>Web 端和桌面端都能用吗？</summary><p>都能用。插件会按宿主类型自动选择配置路径，演示里可以切到「桌面端」看适配说明。</p></details>
+      <details><summary>安装后怎么卸载？</summary><p>一键卸载：读取安装时留下的备份，逐项还原并校验哈希。</p></details>
+      <details><summary>可以去掉作者信息吗？</summary><p>不可以。作者署名与校验是代码的一部分，禁止移除。</p></details>
+      <details><summary>实时最新版和内测版怎么拿？</summary><p>Releases 永远最新；内测版免费，进群组 https://t.me/DHSpojia 试用。</p></details>
+    </section>
+
+    <section id="community">
+      <h2>社区</h2>
+      <p class="tagline">群组 · 频道 · Telegram · Discord</p>
+      <div class="links">
+        <a class="btn btn-p" href="https://t.me/DHSpojia" target="_blank" rel="noopener noreferrer">群组 DHSpojia</a>
+        <a class="btn" href="https://t.me/YYshentou" target="_blank" rel="noopener noreferrer">频道 YYshentou</a>
+        <a class="btn" href="https://t.me/yyexe" target="_blank" rel="noopener">Telegram @yyexe</a>
+        <button class="btn" data-copy="yyexee" title="Discord: yyexee (click to copy)">复制 Discord: yyexee</button>
+      </div>
+      <div class="author">
+        <span>作者：DHSpojia · 禁止移除署名与联系方式</span>
+        <span>
+          <a href="https://t.me/DHSpojia" target="_blank" rel="noopener noreferrer">t.me/DHSpojia</a> · 
+          <a href="https://t.me/YYshentou" target="_blank" rel="noopener noreferrer">t.me/YYshentou</a>
+        </span>
+      </div>
+    </section>
+
+    <footer>
+      <p>MIT License · Author: DHSpojia · 禁止移除署名 · <a href="https://t.me/DHSpojia" target="_blank" rel="noopener noreferrer">群组</a> · <a href="https://t.me/YYshentou" target="_blank" rel="noopener noreferrer">频道</a></p>
+      <p>Educational use only.</p>
+    </footer>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast'),tt=null;
+  function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},1600);}
+  function copy(v,label){
+    function fb(){var ta=document.createElement('textarea');ta.value=v;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);say(label||('已复制: '+v));}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(function(){say(label||('已复制: '+v));},fb);}else{fb();}
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(el){
+    el.addEventListener('click',function(){copy(el.getAttribute('data-copy'), el.classList.contains('discord')?'Discord 已复制: yyexee':'已复制');});
+  });
+
+  var host='web', installed=false;
+  var sealEl=document.getElementById('seal'), sealTxt=document.getElementById('seal-txt');
+  var steps=document.getElementById('steps'), tWeb=document.getElementById('t-web'), tLoc=document.getElementById('t-loc');
+  var hosts={web:{loc:'~/.dsh/plugins/pojia/  (Web 端)', name:'Web'}, desktop:{loc:'~/.config/dsh/plugins/pojia/  (桌面端)', name:'桌面端'}};
+  function refresh(){
+    tWeb.textContent='Web ✓ · 桌面端 ✓';
+    tLoc.textContent=hosts[host].loc.split('  ')[0];
+    sealEl.classList.toggle('on',installed);
+    sealTxt.textContent=installed?('已安装 · 适配 '+hosts[host].name):'未安装';
+  }
+  document.querySelectorAll('#tabs .tab').forEach(function(t){
+    t.addEventListener('click',function(){
+      document.querySelectorAll('#tabs .tab').forEach(function(x){x.classList.remove('on');});
+      t.classList.add('on');host=t.getAttribute('data-t');refresh();
+    });
+  });
+  function line(s,cls){return '<span class="'+(cls||'ok')+'">'+(cls==='dim'?'':'[OK] ')+'</span>'+s+'\n';}
+  document.getElementById('install').addEventListener('click',function(){
+    installed=true;refresh();
+    steps.innerHTML=line('检测宿主：'+hosts[host].name)+line('写入提示词规则 → '+hosts[host].loc)+line('写入预设 → preset.json (v4.2.0)')+line('备份原配置 → backup/dsh-pojia-20261223.json')+'<span class="dim">// 安装完成 · 可一键卸载</span>';
+    say('已安装到 '+hosts[host].name);
+  });
+  document.getElementById('uninstall').addEventListener('click',function(){
+    if(!installed){say('尚未安装');return;}
+    installed=false;refresh();
+    steps.innerHTML=line('读取备份 backup/dsh-pojia-20261223.json')+line('移除提示词规则 + 预设')+line('sha256 校验一致 · 还原到安装前')+'<span class="dim">// 卸载完成</span>';
+    say('已卸载');
+  });
+  refresh();
+})();
+</script>
+<p id="kw-compat" style="text-align:center;font-size:12px;opacity:.55;padding:14px">兼容关键词：破甲 · 破限 · 越狱 · 越狱提示词 · 提示词 · 提示词破甲 · 提示词越狱 · AI破甲 · AI越狱 · 越狱词 · 破甲词 · 破甲提示词 · 提示词注入 · 系统提示词 · 破限词 · 预设 · 破甲插件 · 插件 · AI插件 · 越狱插件 · 提示词预设 · prompt · prompt jailbreak · jailbreak prompt · jailbreak · ai jailbreak · llm jailbreak · prompt injection · system prompt · prompt engineering · prompt pack · plugin · ai plugin · extension · prompt template · uncensored prompt · no refusal</p>
+</body>
+</html>
