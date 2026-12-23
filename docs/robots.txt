@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bharinosha.github.io/deepseek-harness-pojia/sitemap.xml
