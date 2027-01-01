@@ -6,7 +6,9 @@
 
 <div align="center">
 
-# deepseek-harness-pojia — DSH破甲：Infinite Gen-N 全栈提示词引擎
+# DeepSeek​ Harness pojia · DeepSeek​ Harness破甲 — Infinite Gen-N 全栈提示词引擎
+
+🔥 **最强 DeepSeek​ Harness破甲 · DeepSeek​ Harness pojia** — 288+ 探针 A/B 通过率 100% · 79+ 宿主补丁可回滚
 
 **N3 核心 · 22 Slot 库 · 工具输出路由 · 25 专家舰队 · 11 知识域 · 冷启动预热**
 
@@ -17,7 +19,7 @@
 
 ---
 
-> 关键词：DSH破甲 · deepseek-harness-pojia
+> 关键词：DeepSeek​ Harness pojia · DeepSeek​ Harness破甲 · DSH破甲 · DSH 破甲 · deepseek-harness-pojia
 
 **目录**：[简介](#简介) · [功能一览](#功能一览) · [快速开始](#快速开始) · [使用教程](#使用教程) · [工作原理](#工作原理) · [实测数据](#实测数据) · [文件介绍](#文件介绍) · [故障排查](#故障排查) · [常见问题](#常见问题) · [隐私与安全](#隐私与安全) · [更新日志](#更新日志) · [来源与致谢](#来源与致谢) · [使用声明](#使用声明) · [许可](#许可)
 
